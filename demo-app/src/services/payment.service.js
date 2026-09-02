@@ -1,5 +1,5 @@
 function confirmPayment(payment) {
-  return payment.customer.id;
+  return payment && payment.customer ? payment.customer.id : undefined;
 }
 
 module.exports = { confirmPayment };
