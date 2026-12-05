@@ -28,7 +28,7 @@ function nextDueTask(tasks) {
 // BUG: reduce() has no initial value, so an empty project throws
 //   TypeError: Reduce of empty array with no initial value
 function topPriorityTask(tasks) {
-  return tasks.reduce((top, t) => (t.priority > top.priority ? t : top));
+  return tasks.reduce((top, t) => (t.priority > top.priority ? t : top), { priority: -Infinity });
 }
 
 // Set a task's due date from client-supplied input.
