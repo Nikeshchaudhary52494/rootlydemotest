@@ -36,7 +36,9 @@ function topPriorityTask(tasks) {
 // Invalid, and .toISOString() then throws
 //   RangeError: Invalid time value
 function scheduleTask(task, dueDateInput) {
-  task.dueDate = new Date(dueDateInput).toISOString();
+  const date = new Date(dueDateInput);
+  if (isNaN(date)) throw new Error('Invalid date input');
+  task.dueDate = date.toISOString();
   return task;
 }
 
