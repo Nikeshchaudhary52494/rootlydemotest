@@ -46,6 +46,10 @@ function scheduleTask(task, dueDateInput) {
 //   TypeError: Cannot read properties of undefined (reading 'assignedTaskIds')
 function assignTask(users, userId, taskId) {
   const user = users.find((u) => u.id === userId);
+  if (!user) {
+    console.error(`User with ID ${userId} not found.`);
+    return null; // or handle this more gracefully
+  }
   user.assignedTaskIds.push(taskId);
   return user;
 }
