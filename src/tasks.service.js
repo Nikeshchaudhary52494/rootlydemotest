@@ -20,7 +20,7 @@ function renameTask(tasks, id, title) {
 //   TypeError: Cannot read properties of undefined (reading 'title')
 function nextDueTask(tasks) {
   const sorted = [...tasks].sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
-  return sorted[0].title;
+  return sorted.length > 0 ? sorted[0].title : null;
 }
 
 // The highest-priority task in a project (for a "what should I work on next"
