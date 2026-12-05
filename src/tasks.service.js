@@ -9,8 +9,9 @@
 // undefined, so assigning `.title` throws
 //   TypeError: Cannot read properties of undefined (reading 'title')
 function renameTask(tasks, id, title) {
-  const task = tasks.find((t) => t.id === id);
-  task.title = title;
+   const task = tasks.find((t) => t.id === id);
+   if (!task) throw new Error('Task not found');
+   task.title = title;
   return task;
 }
 
